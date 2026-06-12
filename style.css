@@ -1,0 +1,498 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(-45deg, #020617, #0f172a, #1e293b, #020617);
+  color: #e2e8f0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* NAV LINK ANIMATION */
+.nav-anim {
+  position: relative;
+  color: #b93208;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* underline hidden initially */
+.nav-anim::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: #00f5ff;
+  box-shadow: 0 0 8px #00f5ff;
+  transition: width 0.4s ease;
+}
+
+/* hover effect */
+.nav-anim:hover::after {
+  width: 100%;
+}
+
+/* optional text glow on hover */
+.nav-anim:hover {
+  color: #00f5ff;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.hero img {
+  width: 140px;
+  border-radius: 35%;
+  border: 3px solid #036063;
+  box-shadow: 0 0 25px #00eaf3;
+}
+
+/* TYPING EFFECT */
+.typing-text {
+  font-size: 40px;
+  color: #00f5ff;
+  border-right: 3px solid #00f5ff;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 3s steps(10) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 180px; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* GLASS EFFECT */
+.glass {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.4s;
+}
+
+.glass:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00f5ff;
+}
+
+/* NEON TEXT */
+.neon {
+  color: #00f5ff;
+  text-shadow: 0 0 10px #00f5ff;
+}
+
+/* BUTTON */
+.btn-neon {
+  border: 1px solid #00f5ff;
+  color: #00f5ff;
+}
+
+.btn-neon:hover {
+  background: #00f5ff;
+  color: black;
+  box-shadow: 0 0 20px #00f5ff;
+}
+
+/* SECTIONS */
+section {
+  padding: 80px 0;
+}
+
+/* ABOUT IMAGE */
+.about-img img {
+  border-radius: 20px;
+  border: 2px solid #00f5ff;
+  box-shadow: 0 0 25px #00f5ff;
+  transition: 0.4s;
+}
+
+.about-img img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px #8b5cf6;
+}
+
+/* ABOUT TEXT */
+#about p {
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+/* HIGHLIGHT CARDS */
+#about .glass {
+  transition: 0.4s;
+}
+
+#about .glass:hover {
+  transform: translateY(-10px);
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  margin-left: 20px;
+}
+
+/* vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #00f5ff;
+  box-shadow: 0 0 10px #00f5ff;
+}
+
+/* each item */
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 40px;
+}
+
+/* circle dot */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 15px;
+  height: 15px;
+  background: #00f5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00f5ff;
+}
+
+/* year style */
+.year {
+  font-size: 14px;
+  color: #8b5cf6;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* hover effect */
+.timeline-item .glass:hover {
+  transform: translateX(10px);
+  box-shadow: 0 0 20px #00f5ff;
+}
+
+/* SKILL CARD */
+.skill-card {
+  transition: 0.4s;
+}
+
+/* HOVER EFFECT */
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 25px #00f5ff;
+}
+
+/* ICON STYLE */
+.skill-card i {
+  color: #00f5ff;
+  transition: 0.3s;
+}
+
+.skill-card:hover i {
+  transform: scale(1.2);
+  text-shadow: 0 0 20px #00f5ff;
+}
+
+/* PROGRESS BAR BASE */
+.progress {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00f5ff, #8b5cf6);
+  border-radius: 10px;
+  transition: width 1s ease-in-out;
+}
+
+/* HOVER FILL EFFECT */
+.skill-card:hover .html { width: 98%; }
+.skill-card:hover .css { width: 85%; }
+.skill-card:hover .js { width: 60%; }
+.skill-card:hover .c { width: 55%; }
+.skill-card:hover .bootstrap { width: 80%; }
+.skill-card:hover .vb { width: 70%; }
+
+/* PROJECT CARD */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+/* IMAGE */
+.project-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+/* OVERLAY */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 6, 23, 0.9);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  padding: 20px;
+  transition: 0.5s;
+}
+
+/* TEXT */
+.project-overlay h5 {
+  color: #00f5ff;
+  margin-bottom: 10px;
+}
+
+.project-overlay p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* HOVER EFFECT */
+.project-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+/* IMAGE CONTAINER */
+.project-img-box {
+  width: 100%;
+  height: 250px; /* control box height */
+  overflow: hidden;
+  border-radius: 15px;
+  background: #0f172a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* IMAGE FIT */
+.project-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 🔥 KEY LINE */
+}
+
+/* BUTTONS */
+.project-overlay .btn {
+  margin: 5px;
+}
+/* MODAL STYLE */
+.modal-content {
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.modal-body ul {
+  padding-left: 20px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+}
+/* EXPERIENCE CARD */
+.experience-card {
+  transition: 0.4s;
+}
+
+.experience-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 25px #00f5ff;
+}
+
+/* YEAR */
+.experience-year {
+  color: #8b5cf6;
+  font-weight: bold;
+}
+
+/* LIST */
+.experience-card ul li {
+  margin-bottom: 10px;
+  color: #cbd5e1;
+}
+
+/* TAGS */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tags span {
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: rgb(126, 238, 173);
+  border: 1px solid rgba(107, 4, 4, 0.784);
+  color: black;
+  transition: 0.3s;
+}
+
+/* TAG HOVER */
+.skill-tags span:hover {
+  background: #00f5ff;
+  color: black;
+  box-shadow: 0 0 15px #00f5ff;
+}
+/* CONTACT SECTION */
+.contact-info {
+  transition: 0.4s;
+}
+
+.contact-info:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px #00f5ff;
+}
+
+/* ICON */
+.contact-info i {
+  color: #00f5ff;
+  margin-right: 10px;
+}
+
+/* FORM INPUT */
+.custom-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* INPUT FOCUS */
+.custom-input:focus {
+  background: rgba(255,255,255,0.08);
+  border-color: #00f5ff;
+  box-shadow: 0 0 10px #00f5ff;
+  color: white;
+}
+
+/* PLACEHOLDER */
+.custom-input::placeholder {
+  color: #cbd5e1;
+}
+
+/* REMOVE BOOTSTRAP OUTLINE */
+.form-control:focus {
+  box-shadow: none;
+}
+/* BACK TO TOP BUTTON */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 50px;
+  height: 50px;
+
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #00f5ff;
+
+  color: #00f5ff;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  box-shadow: 0 0 10px #00f5ff;
+
+  transition: 0.4s;
+
+  z-index: 999;
+}
+
+/* HOVER EFFECT */
+.back-to-top:hover {
+  background: #00f5ff;
+  color: black;
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 0 20px #00f5ff;
+}
+/* responsive */
+/* BACK TO TOP BUTTON */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 50px;
+  height: 50px;
+
+  background: rgba(255,255,255,0.08);
+  border: 1px solid #00f5ff;
+
+  color: #00f5ff;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  box-shadow: 0 0 10px #00f5ff;
+
+  transition: 0.4s;
+
+  z-index: 999;
+}
+
+/* HOVER EFFECT */
+.back-to-top:hover {
+  background: #00f5ff;
+  color: black;
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 0 20px #00f5ff;
+}
